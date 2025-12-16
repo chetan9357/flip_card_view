@@ -40,7 +40,7 @@ class _FlipCardWidgetState extends State<FlipCardWidget>
       duration: widget.duration,
     );
 
-    /// 🔑 animation end → swap content + reset controller
+
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
         setState(() {
@@ -48,17 +48,16 @@ class _FlipCardWidgetState extends State<FlipCardWidget>
           _isAnimating = false;
         });
 
-        _controller.value = 0; // silent reset (NO direction change)
+        _controller.value = 0;
       }
     });
   }
 
-  /// 🔥 ALWAYS SAME DIRECTION
   void _flip() {
     if (_isAnimating) return;
 
     _isAnimating = true;
-    _controller.forward(from: 0); // always forward
+    _controller.forward(from: 0);
   }
 
   @override
@@ -70,7 +69,7 @@ class _FlipCardWidgetState extends State<FlipCardWidget>
         builder: (_, __) {
           final angle = _controller.value * pi;
 
-          // 🔑 content depends on angle + state
+
           final showFrontNow =
           angle < pi / 2 ? _showFront : !_showFront;
 
@@ -111,7 +110,7 @@ class _FlipCardWidgetState extends State<FlipCardWidget>
                     ? (widget.axis == FlipAxis.horizontal
                     ? Matrix4.rotationY(pi)
                     : Matrix4.rotationX(pi))
-                    : Matrix4.identity(), // 🔥 animation end → seedha
+                    : Matrix4.identity(),
                 child: widget.back,
               ),
             ),

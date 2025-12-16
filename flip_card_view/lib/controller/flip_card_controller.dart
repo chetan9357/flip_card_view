@@ -7,9 +7,9 @@ class FlipCardController {
     if (controller.isAnimating) return;
 
     if (controller.status == AnimationStatus.completed) {
-      controller.reset(); // always same direction
+      controller.reset();
     } else {
-      controller.forward(); // flip back SAME direction
+      controller.forward();
     }
   }
 }

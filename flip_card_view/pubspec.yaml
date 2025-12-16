@@ -1,7 +1,7 @@
 name: flip_card_view
 description: "A new Flutter package project."
 version: 0.0.1
-homepage: 
+homepage: https://github.com/Excelsior-Technologies-Community/flip_card_view
 
 environment:
   sdk: ^3.8.1
